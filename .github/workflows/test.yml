@@ -1,0 +1,19 @@
+name: Test Self-Hosted Runner
+
+on: [push] # 当有代码推送到仓库时触发
+
+jobs:
+  build:
+    # 关键！这里指定作业必须在 self-hosted 类型的 Runner 上运行
+    # 如果您在 RunnerDeployment 中定义了 labels，可以在这里精确指定
+    # 例如：runs-on: [self-hosted, my-custom-runner]
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Print a message
+        run: |
+          echo "🎉 This job is running on a self-hosted runner in my K3s cluster!"
+          echo "Hostname is $(hostname)"
